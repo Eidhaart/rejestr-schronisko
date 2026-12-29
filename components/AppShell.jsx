@@ -674,9 +674,9 @@ function Empty({ isAdmin, onAdd }) {
 
 function Overlay({ onClose, children, z = "z-40" }) {
   return (
-    <div className={cx("fixed inset-0 grid place-items-end sm:place-items-center p-0 sm:p-4 bg-stone-900/40 dark:bg-black/70", z)}
+    <div className={cx("fixed inset-0 grid grid-cols-[minmax(0,1fr)] place-items-end sm:place-items-center p-0 sm:p-4 bg-stone-900/40 dark:bg-black/70", z)}
       onClick={onClose}>
-      <div className="w-full sm:w-auto flex justify-center" onClick={(e) => e.stopPropagation()}>{children}</div>
+      <div className="w-full sm:w-auto min-w-0 flex justify-center [&>*]:min-w-0" onClick={(e) => e.stopPropagation()}>{children}</div>
     </div>
   );
 }

@@ -63,7 +63,7 @@ function DemoBar() {
   const s = store.state;
   const go = async (code) => { await login(code); };
   return (
-    <div className={"fixed z-40 left-3 rounded-2xl bg-stone-900/95 text-stone-100 shadow-lg " + (s.session ? "bottom-20 px-3 py-2 text-xs" : "bottom-3 right-3 sm:right-auto sm:max-w-md px-4 py-3 text-sm")}>
+    <div className={"fixed z-[35] left-3 rounded-2xl bg-stone-900/95 text-stone-100 shadow-lg " + (s.session ? "bottom-20 px-3 py-2 text-xs" : "bottom-3 right-3 sm:right-auto sm:max-w-md px-4 py-3 text-sm")}>
       {!s.session ? (
         <>
           <p><strong>Wersja demo</strong> z przykładowymi danymi. Wejdź jako:</p>
@@ -77,7 +77,7 @@ function DemoBar() {
         </>
       ) : (
         <div className="flex items-center gap-3 flex-wrap">
-          <span><strong>Demo</strong> · {s.session.role === "admin" ? <>widok schroniska · nowy pies: zielony <strong>+</strong> w prawym dolnym rogu</> : "widok gminy " + s.session.gminaName + " (tylko podgląd)"}</span>
+          <span><strong>Demo</strong> · {s.session.role === "admin" ? <>nowy pies: zielony <strong>+</strong> na dole po prawej</> : "widok gminy " + s.session.gminaName + " (tylko podgląd)"}</span>
           <button onClick={() => { set({ ...seed(), session: s.session }); toast("Przywrócono przykładowe dane."); }} className="rounded-lg bg-stone-700 hover:bg-stone-600 px-3 py-1.5">Przywróć dane</button>
         </div>
       )}
