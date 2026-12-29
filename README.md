@@ -111,6 +111,16 @@ Sample codes: `ADMIN_CODE` for admin, plus `LEG1`, `JAB1`, `NIE1` for the gminy.
 **Vercel:** import the repo, add the env vars, deploy. `vercel.json`
 schedules the daily cron.
 
+## Demo
+
+`/demo` is a click-around copy for showing clients: the real screens (AppShell, login, both print pages), but with sample dogs and gminas kept in memory. Nothing goes to Supabase, and reloading the page starts over. Codes: `ADMIN`, `ZIE1`, `LES1`, `POL1`.
+
+It's a static file, `public/demo.html`, built from `demo/`. After changing the app, rebuild it so it doesn't fall behind:
+
+```
+npm run demo
+```
+
 ## Email (backup co 5 dni + przypomnienia)
 
 Same as the old app: an ordinary mailbox over SMTP.
